@@ -19,6 +19,15 @@ io.on("connection", (socket) => {
   socket.on("disconnect", (reason) => {
     console.log("Client disconnected: ", socket.id, reason);
   });
+
+  socket.on("ping-server", (data) => {
+    console.log("Received:", data);
+
+    socket.emit("pong-server", {
+      message: "Hello from server",
+      receivedAt: new Date().toISOString(),
+    });
+  });
 });
 
 httpServer.listen(PORT, () => {
